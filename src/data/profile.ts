@@ -120,5 +120,6 @@ export const profile: Profile = {
       handle: "dwikisaenli47-source",
       url: "https://github.com/dwikisaenli47-source",
     },
+    email: "dwikisaenli47@gmail.com",
   },
 };
