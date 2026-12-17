@@ -112,9 +112,9 @@ export const profile: Profile = {
       url: "https://www.instagram.com/saenli_kiii",
     },
     phone: {
-      display: "+62 838-4968-6857",
-      copyValue: "+62 838-4968-6857",
-      whatsappUrl: "https://wa.me/6283849686857",
+      display: "+62 852-8014-5663",
+      copyValue: "+62 852-8014-5663",
+      whatsappUrl: "https://wa.me/6285280145663",
     },
     github: {
       handle: "dwikisaenli47-source",
