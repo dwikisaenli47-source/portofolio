@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV — Azdwiki Saenli</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #111827;
+        --body: #27272a;
+        --muted: #52525b;
+        --accent: #1e3a5f;
+        --rule: #18181b;
+        --paper: #ffffff;
+        --canvas: #e4e4e7;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        background: var(--canvas);
+        color: var(--body);
+        font-family: "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
+        font-size: 8.35pt;
+        line-height: 1.35;
+        -webkit-font-smoothing: antialiased;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .page {
+        width: 210mm;
+        min-height: 297mm;
+        margin: 10mm auto;
+        padding: 10.5mm 12.5mm 10mm;
+        background: var(--paper);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      /* Header */
+      header {
+        text-align: center;
+        padding-bottom: 4.5pt;
+        margin-bottom: 6pt;
+        border-bottom: 1.35pt solid var(--rule);
+      }
+
+      .name {
+        font-size: 18.5pt;
+        font-weight: 700;
+        letter-spacing: 0.045em;
+        color: var(--ink);
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+
+      .headline {
+        margin-top: 2pt;
+        font-size: 8.9pt;
+        font-weight: 600;
+        color: var(--accent);
+        letter-spacing: 0.015em;
+      }
+
+      .contact {
+        margin-top: 3.5pt;
+        font-size: 8pt;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .contact a {
+        color: var(--body);
+        text-decoration: none;
+      }
+
+      .contact a:hover {
+        text-decoration: underline;
+        color: var(--accent);
+      }
+
+      .sep {
+        color: #a1a1aa;
+      }
+
+      .placeholder {
+        color: #9a3412;
+        font-style: italic;
+      }
+
+      /* Sections */
+      section {
+        margin-bottom: 5.8pt;
+      }
+
+      section:last-child {
+        margin-bottom: 0;
+      }
+
+      h2 {
+        font-size: 8.85pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.075em;
+        color: var(--ink);
+        border-bottom: 0.85pt solid var(--rule);
+        padding-bottom: 1.2pt;
+        margin-bottom: 3.4pt;
+      }
+
+      /* Summary */
+      .summary {
+        font-size: 8.05pt;
+        line-height: 1.34;
+        color: var(--body);
+      }
+
+      /* Entries */
+      .entry {
+        margin-bottom: 4pt;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8pt;
+      }
+
+      .entry-title {
+        font-size: 8.7pt;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .entry-meta {
+        font-size: 7.9pt;
+        font-weight: 500;
+        color: var(--muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .entry-sub {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 8pt;
+        margin-top: 0.5pt;
+        font-size: 7.95pt;
+        color: var(--accent);
+        font-weight: 600;
+      }
+
+      .entry-sub .stack {
+        font-weight: 400;
+        font-style: italic;
+        color: var(--muted);
+        font-size: 7.8pt;
+        text-align: right;
+      }
+
+      .edu-detail {
+        margin-top: 1.8pt;
+        font-size: 8.1pt;
+        color: var(--body);
+        line-height: 1.34;
+      }
+
+      .edu-detail strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      /* Bullets */
+      ul {
+        margin-top: 2pt;
+        padding-left: 11.5pt;
+      }
+
+      li {
+        font-size: 7.95pt;
+        line-height: 1.31;
+        color: var(--body);
+        margin-bottom: 1.2pt;
+      }
+
+      li:last-child {
+        margin-bottom: 0;
+      }
+
+      li::marker {
+        color: var(--accent);
+        font-size: 0.85em;
+      }
+
+      li strong {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      code {
+        font-family: inherit;
+        font-size: 0.96em;
+        color: var(--ink);
+        font-weight: 500;
+      }
+
+      /* Compact Other Projects */
+      .other-list {
+        margin-top: 1.5pt;
+        padding-left: 11.5pt;
+      }
+
+      .other-list li {
+        font-size: 7.9pt;
+        line-height: 1.3;
+        margin-bottom: 1.4pt;
+      }
+
+      /* Skills */
+      .skills-list {
+        list-style: none;
+        padding-left: 0;
+        margin-top: 1pt;
+      }
+
+      .skills-list li {
+        font-size: 7.95pt;
+        line-height: 1.33;
+        margin-bottom: 1.2pt;
+      }
+
+      .skills-list li strong {
+        color: var(--ink);
+        font-weight: 700;
+      }
+
+      /* Print / PDF */
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      @media print {
+        html,
+        body {
+          background: var(--paper);
+          width: 210mm;
+          height: 297mm;
+        }
+
+        .page {
+          margin: 0;
+          width: 210mm;
+          min-height: 297mm;
+          box-shadow: none;
+        }
+
+        .placeholder {
+          color: var(--muted);
+        }
+
+        a {
+          color: var(--body) !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1 class="name">Azdwiki Saenli</h1>
+        <p class="headline">Software Engineering Intern &middot; Web &amp; Mobile Developer</p>
+        <p class="contact">
+          Jakarta, Indonesia <span class="sep">|</span>
+          <a href="tel:+6283849686857">+62 838-4968-6857</a> <span class="sep">|</span>
+          <span class="placeholder">[email-kamu@domain.com]</span>
+          <br />
+          <a href="https://www.linkedin.com/in/azdwiki-saenli-2a25813a4"
+            >linkedin.com/in/azdwiki-saenli-2a25813a4</a
+          >
+          <span class="sep">|</span>
+          <a href="https://github.com/dwikisaenli47-source">github.com/dwikisaenli47-source</a>
+        </p>
+      </header>
+
+      <section aria-labelledby="sec-summary">
+        <h2 id="sec-summary">Ringkasan Profil</h2>
+        <p class="summary">
+          Mahasiswa semester 3 Sistem dan Teknologi Informasi (UHAMKA) yang fokus membangun aplikasi
+          web dan Android yang cepat dan siap pakai untuk operasional nyata. Berpengalaman
+          mengembangkan sistem full-stack real-time dengan React, TypeScript, dan Supabase
+          (PostgreSQL, Auth, RLS, RPC), serta aplikasi mobile offline-first dengan Flutter, Kotlin,
+          dan Capacitor. Mencari kesempatan magang Software, Web, atau Mobile Developer.
+        </p>
+      </section>
+
+      <section aria-labelledby="sec-education">
+        <h2 id="sec-education">Pendidikan</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">Universitas Muhammadiyah Prof. Dr. HAMKA (UHAMKA)</div>
+            <div class="entry-meta">2025 &ndash; Sekarang (Est. Lulus 2029)</div>
+          </div>
+          <div class="entry-sub">
+            <span>S1 Sistem dan Teknologi Informasi &mdash; Semester 3</span>
+            <span class="stack">Jakarta, Indonesia</span>
+          </div>
+          <p class="edu-detail">
+            <strong>Mata Kuliah Relevan:</strong> Pemrograman Berorientasi Objek (PBO), Sistem
+            Operasi.
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="sec-projects">
+        <h2 id="sec-projects">Proyek Teknis Pilihan</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <div class="entry-title">
+              Sistem Web POS Kasir &amp; Antrean Real-Time &mdash; Kedai Kopi Nusantara
+            </div>
+            <div class="entry-meta">Desember 2026</div>
+          </div>
+          <div class="entry-sub">
+            <span>Ketua Tim &amp; Full-Stack Architect (Tim 3 Orang &middot; Proyek Akhir PBO)</span>
+            <span class="stack">React 19, TypeScript, Tailwind CSS v4, Supabase, PWA</span>
+          </div>
+          <ul>
+            <li>
+              Memimpin pengembangan <strong>1 aplikasi Web POS terpadu</strong> berisi 4 mode
+              operasi (Kasir, Kitchen Display System/KDS tablet dapur, Layar Antrean 16:9, dan
+              Dashboard Rekap Owner) untuk menggantikan nota manual dan pemanggilan antrean lisan.
+            </li>
+            <li>
+              Merancang skema <strong>PostgreSQL &amp; RPC PL/pgSQL</strong> dengan antrean otomatis
+              <code>A-01</code> (reset harian WIB / <code>Asia/Jakarta</code>), serta proteksi akses
+              lintas peran via <strong>Supabase Auth</strong>, <strong>Row Level Security (RLS)</strong>,
+              dan <code>RouteGuard</code>.
+            </li>
+            <li>
+              Menerapkan sinkronisasi tanpa refresh via <strong>Supabase Realtime</strong>,
+              pembayaran Tunai &amp; QRIS + struk digital, <strong>Undo 5 detik</strong> &amp;
+              <strong>Screen Wake Lock</strong> di KDS (PWA), serta rekap omzet (non-VOID), VOID
+              transaksi, dan CRUD menu.
+            </li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <div class="entry-title">MatBangun Web System</div>
+            <div class="entry-meta">2026</div>
+          </div>
+          <div class="entry-sub">
+            <span>Frontend &amp; Database Architect &middot; Full-Stack SPA</span>
+            <span class="stack">React 18, TypeScript, Vite, Tailwind CSS, Supabase</span>
+          </div>
+          <ul>
+            <li>
+              Memigrasikan aplikasi pencatatan material konstruksi dari Android Room ke Web SPA
+              responsif dengan <strong>RBAC via Supabase Auth</strong> untuk memisahkan hak akses
+              Admin Pemilik dan Mandor Lapangan.
+            </li>
+            <li>
+              Membangun alur <em>Beli &amp; Catat</em> sekali klik dari daftar kebutuhan tukang ke
+              pembukuan, grafik pengeluaran per kategori (Struktur, Dinding, Finishing, Instalasi,
+              Atap), serta ekspor rekap anggaran siap kirim ke WhatsApp.
+            </li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <div class="entry-title">DocuScan &mdash; Pemindai Dokumen Offline</div>
+            <div class="entry-meta">2026</div>
+          </div>
+          <div class="entry-sub">
+            <span>Mobile &amp; Image Processing Engineer &middot; Android (100% Offline)</span>
+            <span class="stack">Flutter, Dart, Google ML Kit OCR, SQLite, PDF Engine</span>
+          </div>
+          <ul>
+            <li>
+              Membangun pemindai dokumen <strong>100% local-first tanpa server eksternal</strong>
+              dengan batch scanning multi-halaman, preset KTP 2-sisi otomatis dalam 1 kanvas, dan
+              koreksi perspektif 4-titik dilengkapi magnifier loupe.
+            </li>
+            <li>
+              Mengimplementasikan <strong>9 filter citra murni Dart</strong>, OCR offline dengan
+              Google ML Kit, serta fitur PDF lokal (ekspor, gabung, pisah, kompresi, watermark, dan
+              tanda tangan).
+            </li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <div class="entry-title">Namora Storage &mdash; Aplikasi Inventori Gudang</div>
+            <div class="entry-meta">2026</div>
+          </div>
+          <div class="entry-sub">
+            <span>Product &amp; Mobile Developer &middot; Android / Web (Offline-Ready)</span>
+            <span class="stack">HTML5, JavaScript, Capacitor 8, SheetJS (XLSX)</span>
+          </div>
+          <ul>
+            <li>
+              Mengembangkan aplikasi manajemen stok barang dan kain harian dengan dashboard
+              kesehatan stok, kalender aktivitas, histori mutasi masuk/keluar, dan arsip barang
+              habis dengan pemulihan instan.
+            </li>
+            <li>
+              Mengintegrasikan ekspor laporan ke <strong>Excel (XLSX)</strong> via SheetJS,
+              ringkasan teks siap kirim ke WhatsApp, pengingat harian otomatis, dan mode
+              terang/gelap adaptif.
+            </li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <div class="entry-title">OLU Notify &mdash; Klien Mobile LMS Moodle Kampus</div>
+            <div class="entry-meta">2026 &ndash; Sekarang</div>
+          </div>
+          <div class="entry-sub">
+            <span>Mobile Developer &middot; Dalam Pengembangan (Zero-Backend)</span>
+            <span class="stack">React 19, TypeScript, Tailwind CSS v4, Capacitor 8</span>
+          </div>
+          <ul>
+            <li>
+              Merancang <strong>Dual-Mode Adapter</strong> (<code>CapacitorHttp</code> &amp;
+              <code>CapacitorCookies</code>) yang memprioritaskan Moodle Mobile Web Services API dan
+              otomatis fallback ke session scraper tanpa kendala CORS di Android WebView.
+            </li>
+            <li>
+              Membangun sinkronisasi tugas real-time, countdown deadline, dan penjadwalan notifikasi
+              lokal bertingkat mulai dari H-5 hari hingga H-1 jam sebelum tenggat.
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section aria-labelledby="sec-other">
+        <h2 id="sec-other">Proyek &amp; Eksplorasi Lainnya</h2>
+        <ul class="other-list">
+          <li>
+            <strong>OS Scheduler Lab</strong> &mdash; <em>Kotlin, Jetpack Compose, Room DB (2026):</em>
+            Simulator <strong>6 algoritma CPU scheduling</strong> native Android (FCFS, SJF, SRTF,
+            RR, Priority NP/Preemptive) dengan Gantt Chart, hitung AWT/ATAT/CPU Utilization, dan
+            preset <em>Convoy Effect</em> &amp; <em>Starvation</em>.
+          </li>
+          <li>
+            <strong>Bot Trading EA (MetaTrader 5)</strong> &mdash; <em>MQL5, Python Analytics
+            (Dalam Pengembangan):</em> Expert Advisor modular berbasis Ornstein-Uhlenbeck; diaudit
+            pada backtest <strong>5,8 tahun</strong> (136.415 bar M15 / 8,15 juta tick) dengan
+            <strong>0 pelanggaran</strong> batas Daily Loss 4% &amp; Static Drawdown 6%.
+          </li>
+          <li>
+            <strong>Kuliahku Android</strong> &mdash; <em>JavaScript, Capacitor 8, Local
+            Notifications, jsPDF (2026):</em> Aplikasi jadwal kuliah offline dengan penjadwalan ulang
+            otomatis notifikasi lokal 4 minggu (Android 12+ exact alarms) dan ekspor jadwal ke PDF.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="sec-skills">
+        <h2 id="sec-skills">Keahlian Teknis</h2>
+        <ul class="skills-list">
+          <li>
+            <strong>Bahasa Pemrograman:</strong> TypeScript, JavaScript (ES6+), Dart, Kotlin, Python,
+            SQL (PostgreSQL / PL/pgSQL), MQL5, HTML5, CSS3
+          </li>
+          <li>
+            <strong>Framework &amp; Library:</strong> React, Tailwind CSS, Flutter, Jetpack Compose,
+            Capacitor, Vite, Three.js / R3F, GSAP, Lenis, SheetJS, jsPDF
+          </li>
+          <li>
+            <strong>Backend &amp; Basis Data:</strong> Supabase (Auth, PostgreSQL, Row Level
+            Security, Realtime Subscription, RPC), SQLite, Room Database
+          </li>
+          <li>
+            <strong>Alat &amp; Konsep:</strong> Git, GitHub, PWA (Screen Wake Lock API), Google ML
+            Kit OCR, RBAC, Offline-First, Vercel
+          </li>
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
